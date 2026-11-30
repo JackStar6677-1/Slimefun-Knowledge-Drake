@@ -1,10 +1,10 @@
 package cl.drakescraft.knowledge;
 
-import com.github.drakescraft_labs.slimefun4.api.items.ItemGroup;
-import com.github.drakescraft_labs.slimefun4.api.items.SlimefunItem;
-import com.github.drakescraft_labs.slimefun4.api.researches.Research;
-import com.github.drakescraft_labs.slimefun4.core.attributes.EnergyNetComponent;
-import com.github.drakescraft_labs.slimefun4.implementation.Slimefun;
+import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun4.api.researches.Research;
+import io.github.thebusybiscuit.slimefun4.core.attributes.EnergyNetComponent;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import java.io.File;
@@ -78,14 +78,14 @@ public final class SlimefunDump extends JavaPlugin implements Listener {
                     ItemMeta im = icon.getItemMeta();
                     m.put("display_name", im != null && im.hasDisplayName() ? strip(im.getDisplayName()) : strip(g.getUnlocalizedName()));
                     m.put("lore", lore(icon));
-                    if (g instanceof com.github.drakescraft_labs.slimefun4.api.items.groups.LockedItemGroup lg) {
+                    if (g instanceof io.github.thebusybiscuit.slimefun4.api.items.groups.LockedItemGroup lg) {
                         List<String> parents = new ArrayList<>();
                         for (ItemGroup pg : lg.getParents()) {
                             parents.add(pg.getKey().toString());
                         }
                         m.put("locked_by", parents);
                     }
-                    if (g instanceof com.github.drakescraft_labs.slimefun4.api.items.groups.SubItemGroup sg) {
+                    if (g instanceof io.github.thebusybiscuit.slimefun4.api.items.groups.SubItemGroup sg) {
                         m.put("parent", sg.getParent().getKey().toString());
                     }
                     List<String> ids = new ArrayList<>();
